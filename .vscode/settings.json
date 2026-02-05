@@ -3,5 +3,8 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+  "powerquery.client.additionalSymbolsDirectories": [
+    "c:/Users/user/OneDrive/codingan/Pm-Tugas3/perpustakaan-app/.vscode/excel-pq-symbols"
+  ]
 }

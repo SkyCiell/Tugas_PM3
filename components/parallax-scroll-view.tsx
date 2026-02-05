@@ -1,79 +1,62 @@
-import type { PropsWithChildren, ReactElement } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, {
-  interpolate,
-  useAnimatedRef,
-  useAnimatedStyle,
-  useScrollOffset,
-} from 'react-native-reanimated';
+import { View, Text, StyleSheet, Image } from 'react-native';
 
-import { ThemedView } from '@/components/themed-view';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-import { useThemeColor } from '@/hooks/use-theme-color';
-
-const HEADER_HEIGHT = 250;
-
-type Props = PropsWithChildren<{
-  headerImage: ReactElement;
-  headerBackgroundColor: { dark: string; light: string };
-}>;
-
-export default function ParallaxScrollView({
-  children,
-  headerImage,
-  headerBackgroundColor,
-}: Props) {
-  const backgroundColor = useThemeColor({}, 'background');
-  const colorScheme = useColorScheme() ?? 'light';
-  const scrollRef = useAnimatedRef<Animated.ScrollView>();
-  const scrollOffset = useScrollOffset(scrollRef);
-  const headerAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [
-        {
-          translateY: interpolate(
-            scrollOffset.value,
-            [-HEADER_HEIGHT, 0, HEADER_HEIGHT],
-            [-HEADER_HEIGHT / 2, 0, HEADER_HEIGHT * 0.75]
-          ),
-        },
-        {
-          scale: interpolate(scrollOffset.value, [-HEADER_HEIGHT, 0, HEADER_HEIGHT], [2, 1, 1]),
-        },
-      ],
-    };
-  });
-
+export default function Home() {
   return (
-    <Animated.ScrollView
-      ref={scrollRef}
-      style={{ backgroundColor, flex: 1 }}
-      scrollEventThrottle={16}>
-      <Animated.View
-        style={[
-          styles.header,
-          { backgroundColor: headerBackgroundColor[colorScheme] },
-          headerAnimatedStyle,
-        ]}>
-        {headerImage}
-      </Animated.View>
-      <ThemedView style={styles.content}>{children}</ThemedView>
-    </Animated.ScrollView>
+    <View style={styles.container}>
+      <View style={styles.hero}>
+        <Text style={styles.title}>Goodbye, Eri</Text>
+        <Text style={styles.subtitle}>
+          Manga emosional karya Tatsuki Fujimoto
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.section}>📖 Rekomendasi Minggu Ini</Text>
+
+        <View style={styles.row}>
+          <Image
+            source={{
+              uri: 'https://upload.wikimedia.org/wikipedia/en/7/7b/Goodbye%2C_Eri_cover.jpg',
+            }}
+            style={styles.cover}
+          />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.bookTitle}>Goodbye, Eri</Text>
+            <Text style={styles.meta}>Drama • Manga</Text>
+          </View>
+        </View>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  container: { flex: 1, backgroundColor: '#0f172a' },
+
+  hero: {
+    padding: 25,
+    backgroundColor: '#4f46e5',
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
   },
-  header: {
-    height: HEADER_HEIGHT,
-    overflow: 'hidden',
+
+  title: { fontSize: 28, fontWeight: 'bold', color: '#fff' },
+  subtitle: { color: '#e0e7ff', marginTop: 6 },
+
+  card: {
+    backgroundColor: '#fff',
+    margin: 20,
+    borderRadius: 20,
+    padding: 20,
+    elevation: 6,
   },
-  content: {
-    flex: 1,
-    padding: 32,
-    gap: 16,
-    overflow: 'hidden',
-  },
+
+  section: { fontWeight: '600', marginBottom: 10 },
+
+  row: { flexDirection: 'row', alignItems: 'center' },
+  cover: { width: 80, height: 120, borderRadius: 12, marginRight: 15 },
+
+  bookTitle: { fontWeight: 'bold', fontSize: 16 },
+  meta: { color: '#64748b' },
 });
+File: perpustakaan-app/app/book/index.tsx
